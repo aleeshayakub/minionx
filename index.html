@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minions Memecoin - The Bananas of Crypto</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Comic Neue', cursive;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f9e300, #f2b705, #1d75bd);
+            color: #333;
+            min-height: 100vh;
+            overflow-x: hidden;
+            background-attachment: fixed;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            position: relative;
+            z-index: 10;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo-img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #1d75bd;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            position: absolute;
+            top: 20px;
+            left: 20px;
+        }
+        
+        .logo-text {
+            font-size: 32px;
+            font-weight: 800;
+            color: #1d75bd;
+            text-shadow: 2px 2px 0 #f9e300;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-left: 90px;
+        }
+        
+        .buttons {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .btn {
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            font-size: 16px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            background: white;
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+        
+        .btn-twitter {
+            background: linear-gradient(135deg, #1DA1F2, #0d8bd9);
+            color: white;
+        }
+        
+        .btn-telegram {
+            background: linear-gradient(135deg, #0088CC, #006699);
+            color: white;
+        }
+        
+        .btn-contract {
+            background: linear-gradient(135deg, #f9e300, #f2b705);
+            color: #1d75bd;
+            position: relative;
+        }
+        
+        .copied-message {
+            position: absolute;
+            top: -40px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #1d75bd;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 12px;
+            opacity: 0;
+            transition: opacity 0.3s;
+            pointer-events: none;
+        }
+        
+        .copied-message.show {
+            opacity: 1;
+        }
+        
+        /* Hero Section */
+        .hero {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 80px 20px;
+            position: relative;
+            min-height: 70vh;
+            margin-top: 30px;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            z-index: 2;
+        }
+        
+        .hero h1 {
+            font-size: 4.5rem;
+            margin-bottom: 20px;
+            color: #1d75bd;
+            text-shadow: 3px 3px 0 #f9e300;
+            line-height: 1.2;
+        }
+        
+        .hero p {
+            font-size: 1.8rem;
+            margin-bottom: 40px;
+            color: #333;
+            line-height: 1.6;
+            font-weight: 700;
+        }
+        
+        .banana {
+            font-size: 3rem;
+            display: inline-block;
+            animation: banana 3s infinite ease-in-out;
+        }
+        
+        .token-stats {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+        
+        .stat-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 20px;
+            width: 200px;
+            text-align: center;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+            border: 3px dashed #1d75bd;
+            transition: transform 0.3s ease;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-10px) rotate(5deg);
+        }
+        
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+            color: #1d75bd;
+        }
+        
+        .stat-label {
+            font-size: 1rem;
+            color: #333;
+            font-weight: 700;
+        }
+        
+        .minion {
+            position: absolute;
+            font-size: 150px;
+            opacity: 0.3;
+            z-index: 1;
+            animation: float 6s infinite ease-in-out;
+        }
+        
+        .minion-1 {
+            right: 10%;
+            bottom: 10%;
+        }
+        
+        .minion-2 {
+            left: 10%;
+            top: 20%;
+        }
+        
+        /* Latest Purchases Section */
+        .purchases {
+            padding: 60px 20px;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 30px;
+            margin: 40px 0;
+            backdrop-filter: blur(10px);
+            border: 4px solid #1d75bd;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .purchases::before {
+            content: "";
+            position: absolute;
+            top: -10px;
+            left: 0;
+            right: 0;
+            height: 20px;
+            background: repeating-linear-gradient(
+                45deg,
+                #f9e300,
+                #f9e300 10px,
+                #1d75bd 10px,
+                #1d75bd 20px
+            );
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 2.5rem;
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #1d75bd;
+            text-shadow: 2px 2px 0 #f9e300;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, #f9e300, #1d75bd);
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+        
+        .purchase-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            max-height: 500px;
+            overflow-y: auto;
+            padding: 10px;
+            scrollbar-width: thin;
+            scrollbar-color: #f9e300 #1d75bd;
+        }
+        
+        .purchase-list::-webkit-scrollbar {
+            width: 12px;
+        }
+        
+        .purchase-list::-webkit-scrollbar-track {
+            background: #1d75bd;
+            border-radius: 10px;
+        }
+        
+        .purchase-list::-webkit-scrollbar-thumb {
+            background: #f9e300;
+            border-radius: 10px;
+            border: 2px solid #1d75bd;
+        }
+        
+        .purchase-item {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            padding: 15px;
+            font-weight: 700;
+            color: #333;
+            border-left: 5px solid #f9e300;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .purchase-item:hover {
+            transform: translateX(10px);
+            background: #f9e300;
+        }
+        
+        .token-name {
+            color: #1d75bd;
+            font-weight: 800;
+        }
+        
+        /* Animations */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        @keyframes banana {
+            0% { transform: rotate(0deg); }
+            25% { transform: rotate(20deg); }
+            50% { transform: rotate(0deg); }
+            75% { transform: rotate(-20deg); }
+            100% { transform: rotate(0deg); }
+        }
+        
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            color: #333;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 3rem;
+            }
+            
+            .hero p {
+                font-size: 1.4rem;
+            }
+            
+            .buttons {
+                flex-direction: column;
+                width: 100%;
+                margin-top: 60px;
+            }
+            
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .minion {
+                font-size: 100px;
+            }
+            
+            .stat-card {
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+        
+        @media (min-width: 769px) {
+            .logo-img {
+                width: 96px;
+                height: 96px;
+            }
+            
+            .logo-text {
+                margin-left: 110px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header with buttons and logo -->
+        <header>
+            <img src="https://i.imgur.com/CaTB5Vt_d.jpeg" alt="Minions Memecoin Logo" class="logo-img">
+            <div class="logo">
+                <div class="logo-text">MINIONS</div>
+            </div>
+            <div class="buttons">
+                <a href="https://x.com/otrchaincom?t=Dc_nk067gm8cu9bKpMY6Dw&s=09" target="_blank" class="btn btn-twitter">
+                    <i class="fab fa-twitter"></i> Twitter
+                </a>
+                <a href="https://t.me/cryptotrustcapitall" target="_blank" class="btn btn-telegram">
+                    <i class="fab fa-telegram"></i> Telegram
+                </a>
+                <button class="btn btn-contract" id="contractBtn">
+                    <i class="fas fa-copy"></i> Contract Address
+                    <span class="copied-message" id="copiedMessage">Copied!</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="minion minion-1">
+                <i class="fas fa-robot"></i>
+            </div>
+            <div class="minion minion-2">
+                <i class="fas fa-robot"></i>
+            </div>
+            
+            <div class="hero-content">
+                <h1>MINIONS MEMECOIN</h1>
+                <p>Bananas? No! <span class="banana">🍌</span><br>We have $MINIONS!</p>
+                
+                <div class="token-stats">
+                    <div class="stat-card">
+                        <div class="stat-value">1B</div>
+                        <div class="stat-label">TOTAL SUPPLY</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">$0.0001</div>
+                        <div class="stat-label">CURRENT PRICE</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">$1.2M</div>
+                        <div class="stat-label">MARKET CAP</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Latest Purchases Section -->
+        <section class="purchases">
+            <h2 class="section-title">LATEST PURCHASES</h2>
+            <div class="purchase-list" id="purchaseList">
+                <!-- Purchases will be populated by JavaScript -->
+            </div>
+        </section>
+        
+        <footer>
+            MINIONS MEMECOIN | THE BANANAS OF CRYPTO | 2024
+        </footer>
+    </div>
+
+    <script>
+        // Contract address functionality
+        const contractBtn = document.getElementById('contractBtn');
+        const copiedMessage = document.getElementById('copiedMessage');
+        
+        contractBtn.addEventListener('click', function() {
+            // In a real implementation, you would put your contract address here
+            const contractAddress = "0xMINIONS_CONTRACT_ADDRESS";
+            
+            // Create a temporary textarea to copy text
+            const textarea = document.createElement('textarea');
+            textarea.value = contractAddress;
+            document.body.appendChild(textarea);
+            textarea.select();
+            document.execCommand('copy');
+            document.body.removeChild(textarea);
+            
+            // Show copied message
+            copiedMessage.classList.add('show');
+            setTimeout(() => {
+                copiedMessage.classList.remove('show');
+            }, 2000);
+        });
+        
+        // Populate purchases list
+        const purchaseList = document.getElementById('purchaseList');
+        
+        // Sample purchase data - in a real implementation, you would fetch this from an API
+        const purchases = [
+            "[0x6332...8bE8B] bought 794 $MINIONS worth $0.00270",
+            "[0xdfaB...C69fE] bought 16.1K $MINIONS worth $201.402",
+            "[0x45E4...53b3f] bought 2K $MINIONS worth $25.050",
+            "[0xf60B...8938B] bought 24K $MINIONS worth $299.999",
+            "[0xB23C...f9564] bought 3.2K $MINIONS worth $39.692",
+            "[0x966B...0b21d] bought 7.7K $MINIONS worth $96.205",
+            "[0xa103...9802F] bought 23.8K $MINIONS worth $298.496",
+            "[0x9203...EfA2D] bought 169.4K $MINIONS worth $2121.835",
+            "[0xd73c...870A0] bought 17.5K $MINIONS worth $219.551",
+            "[0x4bfB...98864] bought 5.7K $MINIONS worth $71.981",
+            "[0x6433...bF4C6] bought 638 $MINIONS worth $7.991",
+            "[0x6332...8bE8B] bought 794 $MINIONS worth $0.00270",
+            "[0xdfaB...C69fE] bought 16.1K $MINIONS worth $201.402",
+            "[0x45E4...53b3f] bought 2K $MINIONS worth $25.050",
+            "[0xf60B...8938B] bought 24K $MINIONS worth $299.999",
+            "[0xB23C...f9564] bought 3.2K $MINIONS worth $39.692",
+            "[0x966B...0b21d] bought 7.7K $MINIONS worth $96.205",
+            "[0xa103...9802F] bought 23.8K $MINIONS worth $298.496",
+            "[0x9203...EfA2D] bought 169.4K $MINIONS worth $2121.835",
+            "[0xd73c...870A0] bought 17.5K $MINIONS worth $219.551",
+            "[0x4bfB...98864] bought 5.7K $MINIONS worth $71.981",
+            "[0x6433...bF4C6] bought 638 $MINIONS worth $7.991"
+        ];
+        
+        // Populate the purchase list
+        purchases.forEach(purchase => {
+            const purchaseItem = document.createElement('div');
+            purchaseItem.className = 'purchase-item';
+            
+            // Highlight token name
+            const formattedPurchase = purchase.replace('$MINIONS', '<span class="token-name">$MINIONS</span>');
+            purchaseItem.innerHTML = formattedPurchase;
+            
+            purchaseList.appendChild(purchaseItem);
+        });
+        
+        // Auto-scroll purchases
+        let scrollPosition = 0;
+        setInterval(() => {
+            scrollPosition += 1;
+            if (scrollPosition >= purchaseList.scrollHeight - purchaseList.clientHeight) {
+                scrollPosition = 0;
+            }
+            purchaseList.scrollTop = scrollPosition;
+        }, 50);
+    </script>
+</body>
+</html>
